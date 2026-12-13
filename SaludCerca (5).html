@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="theme-color" content="#1a9be8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SaludCerca · Telegeriatría rural</title>
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--tx:#14202b;--mut:#4d5e6d;--bd:#cfd8e1;--pri:#0b6fb8;--prit:#fff;--ok:#17703a;--okb:#e2f4e8;--wn:#8a5300;--wnb:#fff0cc;--bad:#b71c1c;--badb:#fde4e4;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#18232f;--tx:#eef3f7;--mut:#a9b8c5;--bd:#2f3e4d;--pri:#6bbcf3;--prit:#04121d;--ok:#6fdc97;--okb:#143323;--wn:#f5c15a;--wnb:#3a2c0e;--bad:#ff8585;--badb:#411a1a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);font-size:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+[data-hc] body{font-weight:600}[data-hc] .card,[data-hc] .btn{border-width:3px;border-color:var(--tx)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--bd);padding:.5rem .8rem}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.brand b{font-size:1.1rem}.brand small{color:var(--mut);display:block;font-size:.7rem}
+.tools{display:flex;gap:.3rem;flex-wrap:wrap}
+.tools button{font:inherit;font-size:.8rem;padding:.3rem .5rem;border-radius:.6rem;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}
+.tabs{display:flex;gap:.3rem;margin-top:.5rem}
+.tabs button{flex:1;font:inherit;font-weight:700;padding:.6rem .2rem;border-radius:.7rem;border:2px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}
+.tabs button.on{background:var(--pri);color:var(--prit);border-color:var(--pri)}
+main{max-width:720px;margin:0 auto;padding:.8rem .8rem 4rem}
+.banner{padding:.6rem .8rem;border-radius:.8rem;background:var(--wnb);color:var(--wn);font-weight:700;margin-bottom:.7rem;font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:1rem;padding:.9rem;margin-bottom:.7rem}
+h2{font-size:1.25rem;margin:.2rem 0 .5rem}h3{font-size:1rem;margin:.2rem 0 .4rem}
+.muted{color:var(--mut);font-size:.85rem}
+.st{display:flex;gap:.8rem;align-items:center}
+.dot{font-size:3.2rem;line-height:1}
+.l0{background:var(--okb);color:var(--ok)}.l1{background:var(--wnb);color:var(--wn)}.l2{background:var(--badb);color:var(--bad)}
+.chip{display:inline-block;padding:.15rem .6rem;border-radius:2rem;font-weight:700;font-size:.8rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.7rem}
+.btn{font:inherit;font-weight:700;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:1rem;padding:1rem .5rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:5.2rem;text-align:center;width:100%}
+.btn .i{font-size:2rem;line-height:1}
+.btn.pri{background:var(--pri);color:var(--prit);border-color:var(--pri)}
+.btn.sos{background:var(--bad);color:#fff;border-color:var(--bad);min-height:5rem;font-size:1.3rem;flex-direction:row;justify-content:center;margin-bottom:.7rem}
+.btn.sm{min-height:0;padding:.5rem .8rem;border-radius:.7rem;flex-direction:row;display:inline-flex;width:auto;font-size:.85rem}
+.back{font:inherit;background:none;border:none;color:var(--pri);font-weight:700;cursor:pointer;padding:.3rem 0;font-size:1rem}
+.big{font-size:2.8rem;font-weight:800;text-align:center;min-width:5rem}
+.step{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.6rem 0}
+.step .btn{width:4.2rem;min-height:4.2rem;padding:0;font-size:2rem}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem 0;border-top:1px solid var(--bd)}
+.row:first-of-type{border-top:0}
+textarea,input[type=number],input[type=text],input[type=tel],select{font:inherit;width:100%;padding:.6rem;border-radius:.7rem;border:2px solid var(--bd);background:var(--bg);color:var(--tx)}
+.say{font:inherit;background:none;border:1px solid var(--bd);border-radius:.6rem;padding:.2rem .5rem;color:var(--tx);cursor:pointer}
+.msg{padding:.6rem .8rem;border-radius:.8rem;background:var(--bg);border:1px solid var(--bd);margin-bottom:.5rem}
+.msg b{font-size:.8rem;color:var(--mut)}
+svg.sp{width:100%;height:42px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.bw{display:flex;align-items:center;gap:.6rem}.logo{width:2.3rem;height:2.3rem;border-radius:.7rem;background:linear-gradient(135deg,#0b6fb8,#12a18f);color:#fff;display:grid;place-items:center;font-size:1.2rem;font-weight:800}
+header{border-top:4px solid var(--pri)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:.7rem}.kpi{background:var(--card);border:1px solid var(--bd);border-radius:.8rem;padding:.5rem;text-align:center}.kpi b{display:block;font-size:1.4rem}.kpi span{font-size:.65rem;color:var(--mut)}
+details.card summary{cursor:pointer;font-weight:700;font-size:1.05rem}details.card ul{padding-left:1.2rem;margin:.5rem 0}details.card li{margin:.35rem 0}
+.tg{font:inherit;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:2rem;padding:.5rem .9rem;margin:.2rem;cursor:pointer;font-weight:600}.tg.on{background:var(--pri);color:var(--prit);border-color:var(--pri)}
+.tip{background:linear-gradient(135deg,var(--okb),var(--card));border:1px solid var(--bd);border-radius:1rem;padding:.8rem;margin-bottom:.7rem}
+.mood{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.7rem}
+.foot{font-size:.75rem;color:var(--mut);text-align:center;margin-top:1rem}
+.pl{border-left:6px solid var(--bd);cursor:pointer}.pl.l2{border-left-color:var(--bad)}.pl.l1{border-left-color:var(--wn)}.pl.l0{border-left-color:var(--ok)}
+.pl.l0,.pl.l1,.pl.l2{background:var(--card);color:var(--tx)}
+.i{filter:grayscale(1)}.i:empty,.dot:empty{display:none}.dot{font-size:0;line-height:0}.dot .sd{width:2.4rem;height:2.4rem}
+.sd{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:.3em}.s0{background:var(--ok)}.s1{background:#d99a00}.s2{background:var(--bad)}
+.card,.btn,.msg,.kpi,.tip{border-radius:.6rem}.card{box-shadow:0 1px 2px rgba(0,0,0,.05)}.btn{min-height:4rem;padding:.8rem .5rem}.btn.sm{min-height:0}.tip{background:var(--card)}.logo{background:var(--pri);border-radius:.5rem}html{font-size:17px}
+.bdg{display:inline-block;min-width:1.3rem;padding:0 .35rem;border-radius:1rem;background:var(--bad);color:#fff;font-size:.75rem;line-height:1.3rem}
+#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:.7rem 1rem;border-radius:.6rem;max-width:90%;z-index:20;display:none;font-size:.9rem}#toast.show{display:block}
+.chat{max-height:20rem;overflow:auto;margin-bottom:.5rem}.bub{max-width:90%;padding:.5rem .7rem;border-radius:.6rem;background:var(--bg);border:1px solid var(--bd);margin:.3rem 0}.bub.me{margin-left:auto;background:var(--okb)}.bub b{font-size:.75rem;color:var(--mut);display:block}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}.tile{border:1px solid var(--bd);border-radius:.6rem;padding:.6rem .3rem;text-align:center;opacity:.55}.tile.on{opacity:1;border-color:var(--ok)}.tile span{display:block;font-size:.7rem;color:var(--mut)}.av{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--pri);color:var(--prit);display:grid;place-items:center;margin:0 auto .3rem;font-weight:700}
+
+/* ===== Refinamiento visual profesional ===== */
+:root{--bg:#eef3f8;--bd:#d9e2ec;--pri:#0b5cad;--acc:#0e8f8a;--r:14px;--sh:0 1px 2px rgba(16,42,67,.06),0 6px 18px rgba(16,42,67,.06)}
+:root[data-theme="dark"]{--sh:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.25)}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:.003em}
+main{max-width:780px;padding:1rem .9rem 4.5rem;animation:fin .25s ease-out}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){main{animation:none}*{transition:none!important}}
+header{border-top:0;padding:.65rem .9rem .75rem;box-shadow:0 1px 0 var(--bd),0 8px 22px rgba(16,42,67,.06)}
+.logo{width:2.5rem;height:2.5rem;border-radius:.75rem;background:linear-gradient(135deg,var(--pri),var(--acc));box-shadow:0 2px 8px rgba(11,92,173,.35);font-size:1.25rem}
+.brand b{font-size:1.2rem;letter-spacing:-.015em}
+.brand small{font-size:.72rem;letter-spacing:.02em;text-transform:uppercase;margin-top:.05rem}
+.tools{gap:.35rem}
+.tools button{border-radius:2rem;padding:.35rem .75rem;font-weight:600;background:var(--card);transition:background .15s,border-color .15s,transform .1s}
+.tabs{gap:.25rem;margin-top:.7rem;padding:.25rem;border-radius:1rem;background:var(--bg);border:1px solid var(--bd)}
+.tabs button{border:0;background:transparent;border-radius:.75rem;padding:.65rem .2rem;color:var(--mut);transition:background .15s,color .15s,box-shadow .15s}
+.tabs button.on{background:var(--pri);color:var(--prit);box-shadow:0 2px 8px rgba(11,92,173,.35)}
+h2{font-size:1.4rem;letter-spacing:-.02em;margin:.3rem 0 .7rem;font-weight:800}
+h3{font-size:1.02rem;letter-spacing:-.005em;font-weight:700}
+.card{border-radius:var(--r);border:1px solid var(--bd);box-shadow:var(--sh);padding:1rem 1.05rem;margin-bottom:.8rem}
+.card.l0,.card.l1,.card.l2{border-width:1px 1px 1px 6px}
+.card.l0{border-left-color:var(--ok)}.card.l1{border-left-color:var(--wn)}.card.l2{border-left-color:var(--bad)}
+.btn{border-radius:var(--r);border:1.5px solid var(--bd);box-shadow:var(--sh);font-weight:700;transition:transform .1s,box-shadow .15s,background .15s,border-color .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(180deg,#1170c6,var(--pri));border-color:var(--pri)}
+.btn.sos{background:linear-gradient(180deg,#d32f2f,var(--bad));letter-spacing:.04em;box-shadow:0 6px 18px rgba(183,28,28,.35)}
+.btn.sm{border-radius:.75rem}
+@media(hover:hover){.btn:hover{border-color:var(--pri);box-shadow:0 2px 4px rgba(16,42,67,.08),0 10px 24px rgba(16,42,67,.1)}.tools button:hover{border-color:var(--pri)}.tabs button:not(.on):hover{background:var(--card);color:var(--tx)}.pl:hover{box-shadow:0 2px 4px rgba(16,42,67,.08),0 12px 26px rgba(16,42,67,.12)}}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+input[type=text],input[type=tel],input[type=number],input[type=date],textarea,select{border:1.5px solid var(--bd);border-radius:.75rem;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px rgba(11,92,173,.18)}
+input[type=date]{font:inherit;width:100%;padding:.6rem;background:var(--bg);color:var(--tx)}
+label{display:block}label b{display:block;margin-bottom:.35rem;font-size:.92rem}
+.chip{padding:.2rem .7rem;font-size:.78rem;letter-spacing:.02em;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 30%,transparent)}
+.kpis{gap:.5rem;margin-bottom:.9rem}
+.kpi{border-radius:var(--r);box-shadow:var(--sh),inset 0 3px 0 var(--pri);padding:.7rem .3rem .55rem}
+.kpi b{font-size:1.6rem;letter-spacing:-.02em}
+.kpi span{font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.pl{border-left-width:6px;transition:box-shadow .15s,transform .1s}.pl:active{transform:scale(.995)}
+.banner{border-radius:var(--r);border:1px solid color-mix(in srgb,var(--wn) 30%,transparent);border-left:6px solid var(--wn)}
+.tip{border-radius:var(--r);box-shadow:var(--sh);border-left:6px solid var(--acc)}
+.row{padding:.65rem 0}
+.back{display:inline-flex;align-items:center;gap:.2rem;padding:.4rem .8rem;margin-bottom:.4rem;border-radius:2rem;background:var(--card);border:1px solid var(--bd);font-size:.92rem;box-shadow:var(--sh)}
+.say{border-radius:2rem;padding:.3rem .8rem;font-size:.85rem;font-weight:600;background:var(--card);transition:border-color .15s}
+.tg{padding:.5rem 1rem;font-size:.92rem}
+.bub{border-radius:1rem 1rem 1rem .3rem;padding:.6rem .8rem}.bub.me{border-radius:1rem 1rem .3rem 1rem;background:var(--okb)}
+details.card summary{padding:.2rem 0}details.card[open] summary{margin-bottom:.3rem}
+.tile{border-radius:var(--r)}
+.foot{padding:.8rem 1rem;border-top:1px solid var(--bd);margin-top:1.4rem}
+#toast{border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:600;padding:.8rem 1.1rem}
+.bdg{box-shadow:0 0 0 2px var(--card)}
+
+/* ===== Paleta viva y elegante ===== */
+:root{--bg:#eaf6ff;--card:#ffffff;--tx:#10283f;--mut:#51667d;--bd:#d6e8f6;--pri:#0a78c8;--prit:#fff;--acc:#10b8a6;
+--ok:#0d8a43;--okb:#e3f8ec;--wn:#b45309;--wnb:#fff3d1;--bad:#d62839;--badb:#ffe6e9;
+--sh:0 1px 2px rgba(10,120,200,.08),0 8px 22px rgba(10,120,200,.09)}
+:root[data-theme="dark"]{--bg:#1d2d47;--card:#283a59;--tx:#f5f9ff;--mut:#bccbe0;--bd:#3f5578;--pri:#5cc2ff;--prit:#06223a;--acc:#3ddcc8;
+--ok:#6ee7a0;--okb:#1d4a3b;--wn:#ffd166;--wnb:#4a3d1c;--bad:#ff8a95;--badb:#5a2a38;
+--sh:0 1px 2px rgba(0,0,0,.25),0 8px 22px rgba(8,18,36,.28)}
+body{background:linear-gradient(180deg,#dff1ff 0%,#f3faff 38%,#eafaf5 100%) fixed;min-height:100vh}
+:root[data-theme="dark"] body{background:linear-gradient(180deg,#1a2940 0%,#22365a 55%,#1f3a52 100%) fixed}
+header{background:linear-gradient(135deg,#ffffff 0%,#e6f4ff 100%);border-bottom:1px solid var(--bd)}
+:root[data-theme="dark"] header{background:linear-gradient(135deg,#2a3f63,#264a63)}
+body::before{background:#ffffff}:root[data-theme="dark"] body::before{background:#2a3f63}
+.logo{background:linear-gradient(135deg,#1aa0f0,var(--acc));box-shadow:0 4px 12px rgba(16,184,166,.4)}
+.tools button{background:#fff;border-color:var(--bd);color:var(--pri)}
+:root[data-theme="dark"] .tools button{background:var(--card);color:var(--tx)}
+.tabs{background:rgba(255,255,255,.7);border-color:var(--bd)}
+:root[data-theme="dark"] .tabs{background:rgba(0,0,0,.18)}
+.tabs button.on{background:linear-gradient(135deg,#1a9be8,var(--acc));color:#fff;box-shadow:0 4px 14px rgba(16,184,166,.4)}
+:root[data-theme="dark"] .tabs button.on{color:#06223a}
+.btn.pri{background:linear-gradient(135deg,#1a9be8,#10b8a6);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(16,184,166,.35)}
+:root[data-theme="dark"] .btn.pri{color:#06223a}
+.btn.sos{background:linear-gradient(135deg,#ff5a6a,#d62839);box-shadow:0 8px 20px rgba(214,40,57,.35)}
+.btn{background:#fff}:root[data-theme="dark"] .btn{background:var(--card)}
+.btn.pri,.btn.sos{background-origin:border-box}
+.btn .i,.i{filter:none}
+.kpi{box-shadow:var(--sh),inset 0 4px 0 var(--acc)}
+.kpi b{color:var(--pri)}
+.card.l0{background:linear-gradient(135deg,var(--okb),var(--card) 70%)}
+.card.l1{background:linear-gradient(135deg,var(--wnb),var(--card) 70%)}
+.card.l2{background:linear-gradient(135deg,var(--badb),var(--card) 70%)}
+.pl.l0,.pl.l1,.pl.l2{background:var(--card)}
+.tip{background:linear-gradient(135deg,#e3faf6,var(--card));border-left-color:var(--acc)}
+:root[data-theme="dark"] .tip{background:linear-gradient(135deg,#1f4a4a,var(--card))}
+.back{color:var(--pri);background:#fff}:root[data-theme="dark"] .back{background:var(--card)}
+.tg.on{background:linear-gradient(135deg,#1a9be8,var(--acc));color:#fff;border-color:transparent}
+.bub.me{background:#d9f5ee}:root[data-theme="dark"] .bub.me{background:#1f5a4e}
+.chip.l0{background:var(--okb)}.chip.l1{background:var(--wnb)}.chip.l2{background:var(--badb)}
+.s1{background:#f5a623}
+.say{color:var(--pri);border-color:var(--bd)}
+input[type=text],input[type=tel],input[type=number],input[type=date],textarea,select{background:#f7fbff}
+:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background:#1d2d47}
+.foot{border-top-color:var(--bd)}
+input[type=text],input[type=password],input[type=date]{font:inherit;width:100%;padding:.6rem;border-radius:.7rem;border:2px solid var(--bd);background:var(--bg);color:var(--tx)}
+</style></head>
+<body>
+<header>
+ <div class="brand"><div class="bw"><span class="logo">✚</span><div><b>SaludCerca</b><small>Telegeriatría rural · prototipo</small></div></div>
+ <div class="tools"><button data-a="fs" data-v="-1" aria-label="Letra más pequeña">A−</button><button data-a="fs" data-v="1" aria-label="Letra más grande">A+</button><button data-a="voice" id="bv">Voz</button><button data-a="theme" aria-label="Cambiar tema">Tema</button><button data-a="hc">Contraste</button><button data-a="net" id="bn">Conexión</button><button data-a="logout" id="bo">Cerrar sesión</button></div></div>
+ <nav class="tabs"><button data-a="role" data-v="p">Paciente</button><button data-a="role" data-v="f">Familia</button><button data-a="role" data-v="m">Geriatra</button></nav>
+</header>
+<main id="app"></main><div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const KEY='saludcerca_v5',H=36e5,D=864e5,LV=['Todo bien','Atención','Urgente'],EM=['<span class="sd s0"></span>','<span class="sd s1"></span>','<span class="sd s2"></span>'];
+const UN={pa:'mmHg',glu:'mg/dL',spo2:'%',peso:'kg'},NM={pa:'Presión',glu:'Azúcar',spo2:'Oxígeno',peso:'Peso'},IC={pa:'',glu:'',spo2:'',peso:''};
+const FLD={pa:[{k:'s',l:'Número de arriba',min:70,max:250,def:120,st:1},{k:'d',l:'Número de abajo',min:40,max:150,def:80,st:1}],glu:[{k:'g',l:'Azúcar en sangre',min:30,max:500,def:110,st:5}],spo2:[{k:'o',l:'Oxígeno en sangre',min:70,max:100,def:95,st:1}],peso:[{k:'p',l:'Peso',min:30,max:200,def:70,st:.5}]};
+let S=load()||seed(),U={v:'home',mt:null,vals:{},sel:null,mode:null};
+function load(){try{const j=localStorage.getItem(KEY);return j?JSON.parse(j):null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function seed(){const n=Date.now(),o=seed0(),V=[{katz:6,lawton:7,mini:4,mna:12,tug:10,cfs:3,fall:0},{katz:4,lawton:5,mini:2,mna:9,tug:15,cfs:6,fall:2},{katz:6,lawton:8,mini:5,mna:11,tug:13,cfs:4,fall:1}];
+ o.pats.forEach((q,i)=>{q.v=V[i];q.plan=''});o.pats[1].meds.push({n:'Pastilla para los líquidos',h:'8:00 am',done:false},{n:'Pastilla para el colesterol',h:'8:00 pm',done:false},{n:'Pastilla para dormir',h:'9:00 pm',done:false,b:1});
+ o.pats[0].plan='Mantener caminatas diarias de 20 minutos, control de presión y azúcar, y revisión de pies cada semana.';o.gchecks=[{pat:1,t:n-2*D,pos:[true,true,true,true,false,true,true,true,true]}];return o}
+function seed0(){const n=Date.now(),R=(t,a)=>a.map((v,i)=>({t:n-(a.length-1-i)*D-t*H,type:t0(t),v,sent:true}));
+ const t0=x=>x===2?'pa':x===3?'glu':x===4?'spo2':'peso';
+ const mk=(id,name,age,cond,meds,rd)=>({id,name,age,cond,phone:'+507 6000-000'+id,meds:meds.map((m,i)=>({n:m[0],h:m[1],done:false})),readings:rd,g:{sys:140,dia:90,gmin:70,gmax:180,spo2:92}});
+ const rd=(type,arr,off)=>arr.map((v,i)=>({t:n-(arr.length-1-i)*D-off*H,type,v,sent:true}));
+ return{role:'p',online:true,voice:false,fs:1,hc:false,theme:'',
+ pats:[mk(0,'Rosa Montezuma',72,'Hipertensión · Diabetes tipo 2',[['Pastilla de la presión','8:00 am'],['Pastilla del azúcar','8:00 am'],['Pastilla del azúcar','6:00 pm']],[...rd('pa',[[128,82],[134,85],[138,88],[142,90],[136,84],[145,92],[139,87]],3),...rd('glu',[118,126,140,152,131,165,148],4)]),
+ mk(1,'Aurelio Santos',79,'Cardiopatía · EPOC',[['Pastilla del corazón','7:00 am'],['Inhalador','8:00 pm']],[...rd('pa',[[150,95],[162,100],[182,112]],5),...rd('spo2',[93,91,89],5)]),
+ mk(2,'Eulalia Bonilla',68,'Obesidad · Diabetes tipo 2',[['Pastilla del azúcar','8:00 am']],[...rd('glu',[210,195,188],6),...rd('peso',[96,96.4,96.8],6)])],
+ citas:[{t:n+2*D,txt:'Teleconsulta con medicina general',tipo:''},{t:n+9*D,txt:'Control de presión en el Punto de Salud',tipo:''},{t:n+16*D,txt:'Entrega de medicamentos (ruta del promotor)',tipo:''}],checks:[{pat:1,t:n-4*H,mood:'Mal',sym:['Falta de aire','Cansancio']}],ficha:{sangre:'O+',alergias:'Ninguna conocida',cont:[['Marta (hija)','+507 6000-1111'],['Puesto de salud','+507 6000-2222'],['Emergencias','911']]},call:null,msgs:[{pat:0,from:'m',name:'Dr. Jaime Obregón',text:'Rosa, sus medidas de esta semana van bien. Continúe con su tratamiento.',t:n-26*H,r:{p:true,f:true,m:true}},{pat:0,from:'f',name:'Marta (hija)',text:'Mamá, buenos días. Recuerde tomar sus pastillas. La queremos mucho.',t:n-2*H,r:{p:false,f:true,m:false}}],
+ tele:[{id:1,pat:1,mode:'Llamada de voz',note:'Me falta el aire',t:n-3*H,done:false}],alerts:[{pat:1,t:n-5*H,text:'Presión 182/112 mmHg (valor urgente)'}],sos:[]}}
+function lvl(type,v,g){if(type==='pa'){if(v[0]>=180||v[1]>=110||v[0]<90)return 2;return v[0]>=g.sys||v[1]>=g.dia?1:0}
+ if(type==='glu'){if(v<54||v>300)return 2;return v<g.gmin||v>g.gmax?1:0}
+ if(type==='spo2'){if(v<88)return 2;return v<g.spo2?1:0}return 0}
+function latest(p){const o={};p.readings.filter(r=>r.sent).forEach(r=>{if(!o[r.type]||r.t>o[r.type].t)o[r.type]=r});return o}
+function status(p){let m=0;Object.values(latest(p)).forEach(r=>m=Math.max(m,lvl(r.type,r.v,p.g)));if(S.sos.some(s=>s.pat===p.id&&!s.done))m=2;return m}
+const val=r=>r.type==='pa'?r.v[0]+'/'+r.v[1]:r.v,fmtT=t=>{const d=new Date(t),h=d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});return(new Date().toDateString()===d.toDateString()?'hoy ':d.toLocaleDateString('es',{weekday:'short',day:'numeric'})+' ')+h};
+const EX={pa:['Su presión está bien. ¡Siga así!','Su presión está un poco alta. Descanse, tome agua y mídase otra vez en 15 minutos. Si sigue alta, avisaremos al enfermero.','Su presión está en un valor peligroso. Siéntese y no se mueva. Avisamos ya al enfermero y a su familia.'],
+ glu:['Su azúcar está bien. ¡Muy bien!','Su azúcar está fuera de lo normal. Siga su dieta, tome agua y el enfermero la revisará.','Su azúcar está en un nivel peligroso. Avisamos ya al enfermero y a su familia.'],
+ spo2:['Su oxígeno está bien.','Su oxígeno está un poco bajo. Siéntese derecho, respire despacio y mídase otra vez.','Su oxígeno está muy bajo. Avisamos ya al enfermero y a su familia.'],peso:['Peso guardado. Gracias.','Peso guardado. Gracias.','Peso guardado. Gracias.']};
+let VOX=[];function vox(){try{VOX=speechSynthesis.getVoices()}catch(e){}}
+try{vox();speechSynthesis.onvoiceschanged=vox}catch(e){}
+function pickV(){for(const l of['es-PA','es-419','es-MX','es-US','es-CO','es-ES']){const v=VOX.find(x=>x.lang.replace('_','-')===l);if(v)return v}return VOX.find(x=>/^es/i.test(x.lang))}
+function toast(t){const e=$('#toast');e.textContent=t;e.className='show';clearTimeout(toast.h);toast.h=setTimeout(()=>e.className='',4500)}
+function say(t){if(!('speechSynthesis' in window)){toast('Este navegador no tiene voz. Pruebe con Chrome, Edge o Safari.');return false}
+ try{speechSynthesis.cancel();vox();const v=pickV();if(!v&&VOX.length)toast('No hay voz en español instalada; se usará la voz predeterminada.');
+ setTimeout(()=>{String(t).split(/(?<=[.!?:])\s+/).filter(Boolean).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang=v?v.lang:'es-ES';if(v)u.voice=v;u.rate=.9;u.volume=1;speechSynthesis.speak(u)})},80)}catch(e){}return true}
+function readScr(){const h=$('#app h2'),c=$('#app .card');say((h?h.textContent+'. ':'')+(c?c.innerText.replace(/\s+/g,' ').slice(0,260):''))}
+function auto(t){if(S.voice)say(t)}
+function spark(a,c){if(a.length<2)return'';const mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1;const pts=a.map((v,i)=>(i*100/(a.length-1)).toFixed(1)+','+(38-(v-mn)/r*34).toFixed(1)).join(' ');return`<svg class="sp" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`}
+const col=l=>['var(--ok)','var(--wn)','var(--bad)'][l];
+const chip=l=>`<span class="chip l${l}">${EM[l]} ${LV[l]}</span>`;
+const P0=()=>S.pats[0];
+function addAlert(p,r){const l=lvl(r.type,r.v,p.g);if(l===2)S.alerts.unshift({pat:p.id,t:Date.now(),text:`${NM[r.type]} ${val(r)} ${UN[r.type]} (valor urgente)`})}
+/* ---------- vistas ---------- */
+function vPatient(){const p=P0(),st=status(p),h=new Date().getHours(),g=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches',nm=p.name.split(' ')[0];
+ if(U.v==='measure')return vMeasure(p);if(U.v==='meds')return vMeds(p);if(U.v==='doc')return vDoc(p);if(U.v==='msgs')return vMsgs(p);if(U.v==='sos')return vSos();if(VW[U.v])return VW[U.v](p);
+ const unread=nu('p',0),done=p.meds.filter(m=>m.done).length,txt=['Hoy se ve todo bien. ¡Siga así!','Hay algo que revisar. El enfermero ya lo sabe.','Necesita atención. Avisamos a su familia y al enfermero.'][st];
+ return`${callBan('p')}<h2>${g}, ${nm}</h2><div class="card st l${st}"><div class="dot">${EM[st]}</div><div><b style="font-size:1.25rem">${txt}</b><br><button class="say" data-a="say" data-v="${esc(g+', '+nm+'. '+txt)}"> Escuchar</button></div></div>
+ <div class="grid"><button class="btn" data-a="go" data-v="measure"><span class="i"></span>Medirme</button><button class="btn" data-a="go" data-v="meds"><span class="i"></span>Mis pastillas (${done}/${p.meds.length})</button>
+ <button class="btn" data-a="go" data-v="doc"><span class="i"></span>Hablar con el doctor</button><button class="btn" data-a="go" data-v="msgs"><span class="i"></span>Mensajes${unread?` (${unread} nuevo${unread>1?'s':''})`:''}</button></div>
+ ${tipCard()}<div class="grid"><button class="btn" data-a="go" data-v="check"><span class="i"></span>¿Cómo me siento hoy?</button><button class="btn" data-a="go" data-v="citas"><span class="i"></span>Mis citas</button><button class="btn" data-a="go" data-v="info"><span class="i"></span>Aprender y cuidarme</button><button class="btn" data-a="go" data-v="ficha"><span class="i"></span>Mi ficha de salud</button><button class="btn" data-a="go" data-v="gcheck"><span class="i"></span>Chequeo semanal</button><button class="btn" data-a="go" data-v="hist"><span class="i"></span>Mi historial</button></div><button class="btn sos" data-a="go" data-v="sos">🆘 AYUDA</button>${pending()}`}
+function pending(){const n=P0().readings.filter(r=>!r.sent).length;return n?`<div class="banner"> ${n} medición${n>1?'es':''} guardada${n>1?'s':''} en el teléfono. Se enviará${n>1?'n':''} sola${n>1?'s':''} cuando haya señal.</div>`:''}
+const back=()=>`<button class="back" data-a="go" data-v="home">← Volver al inicio</button>`;
+function vMeasure(p){if(!U.mt)return back()+`<h2>¿Qué se va a medir?</h2><div class="grid">${Object.keys(NM).map(k=>`<button class="btn" data-a="mt" data-v="${k}"><span class="i">${IC[k]}</span>${NM[k]}</button>`).join('')}</div>`;
+ const f=FLD[U.mt],last=latest(p)[U.mt];if(!Object.keys(U.vals).length)f.forEach((x,i)=>U.vals[x.k]=last?(U.mt==='pa'?last.v[i]:last.v):x.def);
+ return`<button class="back" data-a="mt" data-v="">← Cambiar</button><h2>${IC[U.mt]} ${NM[U.mt]}</h2><p class="muted">Use el aparato y escriba aquí el número que muestra.</p>
+ ${f.map(x=>`<div class="card"><b>${x.l}</b><div class="step"><button class="btn" data-a="step" data-k="${x.k}" data-d="${-x.st}" aria-label="Bajar">−</button><div class="big">${U.vals[x.k]}</div><button class="btn" data-a="step" data-k="${x.k}" data-d="${x.st}" aria-label="Subir">+</button></div></div>`).join('')}
+ <button class="btn pri" data-a="saveR"><span class="i"></span>Guardar y enviar</button>`}
+function vMeds(p){return back()+`<h2> Mis pastillas de hoy</h2><div class="card">${p.meds.map((m,i)=>`<div class="row"><div><b>${esc(m.n)}</b><br><span class="muted">${esc(m.h)}</span></div><button class="btn sm ${m.done?'pri':''}" data-a="med" data-v="${i}">${m.done?'Tomada':'Marcar como tomada'}</button></div>`).join('')}</div><p class="muted">Su familia puede ver si tomó sus pastillas.</p>`}
+function vDoc(p){if(U.mode==='sent')return back()+`<div class="card l0"><div class="dot"></div><h2>Solicitud enviada</h2><p>${S.online?'El doctor la verá pronto y le responderá. Si es urgente, use el botón AYUDA.':'Se enviará cuando haya señal. Si es urgente, use el botón AYUDA.'}</p></div>`;
+ return back()+`<h2> Hablar con el doctor</h2><p class="muted">Elija cómo quiere hablar:</p><div class="grid">${['Videollamada','Llamada de voz'].map((m,i)=>`<button class="btn ${U.mode===m?'pri':''}" data-a="mode" data-v="${m}"><span class="i">${i?'':''}</span>${m}</button>`).join('')}</div>
+ <button class="btn ${U.mode==='Mensaje'?'pri':''}" data-a="mode" data-v="Mensaje" style="flex-direction:row;justify-content:center;min-height:3.5rem;margin-bottom:.7rem"><span class="i"></span>Dejar un mensaje</button>
+ <div class="card"><b>¿Qué le pasa? (opcional)</b><textarea id="note" rows="3" placeholder="Escriba aquí..."></textarea></div><button class="btn pri" data-a="sendTele" ${U.mode?'':'disabled style="opacity:.5"'}><span class="i"></span>Enviar solicitud</button>`}
+function vMsgsOld(p){const ms=S.msgs.filter(m=>m.pat===0).sort((a,b)=>b.t-a.t);ms.forEach(m=>m.read=true);save();return back()+`<h2> Mensajes</h2>${ms.length?ms.map(m=>`<div class="msg"><b>${esc(m.from)} · ${fmtT(m.t)}</b><p style="margin:.3rem 0">${esc(m.text)}</p><button class="say" data-a="say" data-v="${esc(m.from+' dice: '+m.text)}"> Escuchar</button></div>`).join(''):'<p class="muted">No hay mensajes.</p>'}`}
+function vSos(){if(U.mode==='sos')return back()+`<div class="card l2"><div class="dot">🆘</div><h2>Ayuda avisada</h2><p>Ya avisamos a su familia y al enfermero. ${S.online?'Quédese sentada o acostada y tranquila.':'Sin señal: llame al 911 o pida ayuda a un vecino.'}</p></div>`;
+ return back()+`<div class="card l2"><h2>¿Necesita ayuda ahora?</h2><p>Dolor de pecho, falta de aire, caída o mareo fuerte.</p></div><div class="grid"><button class="btn sos" style="margin:0" data-a="sos">SÍ, AYUDA</button><button class="btn" data-a="go" data-v="home">No, volver</button></div>`}
+function vFamily(){const p=P0();if(VW[U.v])return VW[U.v](p);const st=status(p),L=latest(p),done=p.meds.filter(m=>m.done).length,al=S.alerts.filter(a=>a.pat===0).slice(0,3),sum=['Todo va bien. Sus medidas están dentro de lo esperado.','Hay una medida fuera de lo normal. Anímela a descansar y avísele al enfermero si sigue igual.','Atención: hay un valor urgente o pidió ayuda. Llámela ahora y contacte al enfermero.'][st];
+ const tele=S.tele.filter(t=>t.pat===0&&!t.done).length;
+ return`${callBan('f')}<h2>Familia de ${p.name.split(' ')[0]}</h2><div class="card l${st}"><div class="st"><div class="dot">${EM[st]}</div><div><b style="font-size:1.15rem">${LV[st]}</b><br>${sum}</div></div></div>
+ ${famGer(p)}<div class="g2" style="margin-bottom:.7rem">${[['info','','Información y consejos'],['citas','','Citas'],['hist','','Historial'],['ficha','','Ficha de salud']].map(x=>`<button class="btn" style="min-height:3.8rem;flex-direction:row;justify-content:center" data-a="go" data-v="${x[0]}"><span class="i" style="font-size:1.4rem">${x[1]}</span>${x[2]}</button>`).join('')}</div><div class="g2" style="margin-bottom:.7rem"><a class="btn pri" style="text-decoration:none" href="tel:${p.phone.replace(/[^+\d]/g,'')}"><span class="i"></span>Llamar a ${p.name.split(' ')[0]}</a><button class="btn" data-a="famTele"><span class="i"></span>Pedir teleconsulta${tele?' ('+tele+' pendiente)':''}</button></div>
+ <div class="card"><h3>Últimas medidas</h3>${Object.keys(NM).filter(k=>L[k]).map(k=>{const r=L[k],l=lvl(k,r.v,p.g),ser=p.readings.filter(x=>x.type===k&&x.sent).slice(-7).map(x=>k==='pa'?x.v[0]:x.v);return`<div class="row"><div style="flex:1"><b>${IC[k]} ${NM[k]}: ${val(r)} ${UN[k]}</b> ${chip(l)}<br><span class="muted">${fmtT(r.t)}</span><br>${EX[k][l]}</div><div style="width:70px">${spark(ser,col(l))}</div></div>`}).join('')}</div>
+ <div class="card"><h3>Pastillas de hoy</h3><b>${done} de ${p.meds.length} tomadas</b><div class="muted">${p.meds.map(m=>(m.done?'Tomada: ':'Pendiente: ')+esc(m.n)+' ('+esc(m.h)+')').join('<br>')}</div></div>
+ ${al.length?`<div class="card l2"><h3> Alertas recientes</h3>${al.map(a=>`<div>${fmtT(a.t)}: ${esc(a.text)}</div>`).join('')}</div>`:''}
+ <div class="card"><h3>Conversación</h3>${chatBox(0,'f')}</div>
+ <details class="card"><summary><b> Llame de inmediato si…</b></summary><p>Hay dolor de pecho, falta de aire, desmayo o confusión, una caída con golpe, o la persona no responde. Use el botón AYUDA del paciente o los números de emergencia locales.</p></details>`}
+function vDoctor(){if(U.v==='call')return vCall();if(U.mode==='newp')return vNewP();if(U.sel!==null)return vDet(S.pats[U.sel]);
+ const ord=[...S.pats].sort((a,b)=>status(b)-status(a)||sind(b).length-sind(a).length);
+ return`<p class="muted">Sesión: Dr. Jaime Obregón · Geriatría</p>${kpis()}<h2>Triaje geriátrico</h2><button class="btn pri sm" style="margin-bottom:.7rem" data-a="newP">+ Nuevo paciente</button><p class="muted">Los casos urgentes aparecen primero.</p>${ord.map(p=>{const L=latest(p),st=status(p),tl=S.tele.filter(t=>t.pat===p.id&&!t.done).length,sos=S.sos.some(s=>s.pat===p.id&&!s.done);return`<div class="card pl l${st}" data-a="sel" data-v="${p.id}"><div class="row" style="border:0;padding:0"><div><b>${esc(p.name)}</b>, ${p.age}<br><span class="muted">${esc(p.cond)}</span></div>${chip(st)}</div><div style="margin-top:.4rem">${Object.keys(L).map(k=>`${NM[k]} ${val(L[k])}`).join(' · ')}</div>${sos?'<div><b>Pidió ayuda</b></div>':''}${nu('m',p.id)?`<div>${nu('m',p.id)} mensaje(s) nuevo(s)</div>`:''}${sind(p).length?`<div class="muted">Síndromes geriátricos: ${sind(p).length}</div>`:''}${tl?`<div> ${tl} teleconsulta${tl>1?'s':''} pendiente${tl>1?'s':''}</div>`:''}</div>`}).join('')}<p class="foot">Valores de ejemplo con fines de demostración; no son criterios clínicos. El médico define las metas de cada paciente.</p>`}
+function vNewP(){const f=U.f||{};
+ return`<button class="back" data-a="newPx">← Cancelar</button><h2>Nuevo paciente</h2><p class="muted">Los campos con * son obligatorios.</p>
+ <div class="card"><label><b>Nombre completo *</b><input type="text" id="np_n" value="${esc(f.n||'')}" placeholder="Ej: María López" autocomplete="off"></label></div>
+ <div class="card"><label><b>Edad *</b><input type="number" id="np_a" min="1" max="120" value="${esc(f.a||'')}" placeholder="Años"></label></div>
+ <div class="card"><label><b>Condiciones de salud</b><input type="text" id="np_c" value="${esc(f.c||'')}" placeholder="Ej: Hipertensión · Diabetes tipo 2" autocomplete="off"></label></div>
+ <div class="card"><label><b>Teléfono</b><input type="tel" id="np_t" value="${esc(f.t||'')}" placeholder="+507 6000-0000" autocomplete="off"></label></div>
+ <div class="card"><label><b>Medicamentos (uno por línea)</b><textarea id="np_m" rows="3" placeholder="Pastilla de la presión, 8:00 am&#10;Pastilla del azúcar, 6:00 pm">${esc(f.m||'')}</textarea></label><p class="muted">Formato: nombre, hora. Es opcional.</p></div>
+ <button class="btn pri" data-a="saveP">Guardar paciente</button>`}
+function patSpeech(p){const L=latest(p),st=status(p),sos=S.sos.some(x=>x.pat===p.id&&!x.done),tl=S.tele.filter(t=>t.pat===p.id&&!t.done),un=nu('m',p.id),sy=sind(p),c=S.checks.filter(x=>x.pat===p.id).slice(-1)[0],o=[];
+ o.push(p.name+', '+p.age+' años.');
+ if(p.cond)o.push('Condiciones: '+p.cond.replace(/·/g,',')+'.');
+ o.push('Estado: '+LV[st]+'.');
+ if(sos)o.push('Atención: el paciente pidió ayuda y no ha sido atendido.');
+ const ks=Object.keys(L);
+ if(ks.length){o.push('Últimas mediciones.');ks.forEach(k=>{const r=L[k],l=lvl(k,r.v,p.g),vv=k==='pa'?r.v[0]+' sobre '+r.v[1]:String(r.v),u={pa:'milímetros de mercurio',glu:'miligramos por decilitro',spo2:'por ciento',peso:'kilos'}[k];o.push(NM[k]+': '+vv+' '+u+', '+LV[l].toLowerCase()+'.')})}
+ else o.push('Todavía no tiene mediciones.');
+ if(sy.length)o.push('Síndromes geriátricos: '+sy.map(x=>x.t).join(', ')+'.');
+ else o.push('Sin alertas geriátricas.');
+ if(p.meds.length){const d=p.meds.filter(m=>m.done).length;o.push('Medicamentos: '+p.meds.map(m=>m.n+(m.h&&m.h!=='—'?' a las '+m.h:'')).join(', ')+'. Ha tomado '+d+' de '+p.meds.length+' hoy.')}
+ else o.push('No tiene medicamentos registrados.');
+ if(c)o.push('Último chequeo: ánimo '+(c.mood||'sin dato').toLowerCase()+(c.sym.length?', síntomas: '+c.sym.join(', ').toLowerCase():', sin síntomas')+'.');
+ if(tl.length)o.push(tl.length+' teleconsulta'+(tl.length>1?'s':'')+' pendiente'+(tl.length>1?'s':'')+(tl[0].note?'. Dice: '+tl[0].note:'')+'.');
+ if(un)o.push(un+' mensaje'+(un>1?'s':'')+' nuevo'+(un>1?'s':'')+'.');
+ if(p.plan)o.push('Plan de cuidados: '+p.plan);
+ return o.join(' ')}
+function vDet(p){const tl=S.tele.filter(t=>t.pat===p.id&&!t.done),rs=[...p.readings.filter(r=>r.sent)].sort((a,b)=>b.t-a.t).slice(0,6),sos=S.sos.filter(s=>s.pat===p.id&&!s.done);
+ return`<button class="back" data-a="sel" data-v="">← Bandeja</button><h2>${esc(p.name)}, ${p.age}</h2><button class="say" style="margin-bottom:.6rem" data-a="say" data-v="${esc(patSpeech(p))}">Escuchar resumen del paciente</button><div class="card">${chip(status(p))} <span class="muted">${esc(p.cond)}</span>
+ ${sos.length?`<p><b>🆘 Pidió ayuda ${fmtT(sos[0].t)}</b> <button class="btn sm" data-a="sosOk" data-v="${p.id}">Marcar atendido</button></p>`:''}
+ ${tl.map(t=>`<p> ${esc(t.mode)} · ${fmtT(t.t)}${t.note?'<br>“'+esc(t.note)+'”':''} <button class="btn sm" data-a="teleOk" data-v="${t.id}">Marcar atendida</button></p>`).join('')}</div>
+ ${vgiCard(p)}${chkCard(p)}<div class="card"><h3>Últimas mediciones</h3>${rs.map(r=>{const l=lvl(r.type,r.v,p.g);return`<div class="row"><span>${IC[r.type]} ${NM[r.type]}: <b>${val(r)} ${UN[r.type]}</b></span><span>${chip(l)} <span class="muted">${fmtT(r.t)}</span></span></div>`}).join('')}</div>
+ <div class="card"><h3>Metas del paciente</h3><div class="g2">${[['sys','PA alta máx.'],['dia','PA baja máx.'],['gmin','Glucosa mín.'],['gmax','Glucosa máx.'],['spo2','SpO₂ mín. (%)']].map(([k,l])=>`<label class="muted">${l}<input type="number" data-a="goal" data-k="${k}" data-v="${p.id}" value="${p.g[k]}"></label>`).join('')}</div></div>
+ ${callCtl(p)}<div class="card"><h3>Conversación</h3>${chatBox(p.id,'m')}</div><div class="card"><h3>Agendar cita</h3><div class="g2"><input type="date" id="cd"><input type="text" id="ct2" placeholder="Motivo"></div><button class="btn sm pri" style="margin-top:.5rem" data-a="addCita" data-v="${p.id}">Agendar</button></div>`}
+
+const RF=['Dolor de pecho','Falta de aire','Caída reciente','Debilidad de un lado'],SYM=['Mareo','Dolor de cabeza','Dolor de pecho','Falta de aire','Mucha sed','Cansancio','Hinchazón de pies','Tos o flema','Caída reciente','Debilidad de un lado'];
+const EDU=[
+{i:'',t:'Presión alta (hipertensión)',ps:['Tome su pastilla todos los días, aunque se sienta bien.','Coma con poca sal. Evite caldos de cubito, embutidos y enlatados.','Camine un poco cada día si su médico se lo permite.','Mídase sentada, con la espalda apoyada y después de 5 minutos de reposo.','Si tiene dolor de cabeza muy fuerte, dolor de pecho o falta de aire, pida ayuda.']},
+{i:'',t:'Azúcar alta (diabetes)',ps:['Tome sus pastillas a la misma hora todos los días.','Revise sus pies cada día: heridas, ampollas o enrojecimiento. Avise al enfermero.','Coma a sus horas y no se salte comidas.','Sudor frío, temblor o confusión pueden ser azúcar baja: tome algo dulce, como jugo, y avise.','Use zapatos cómodos y no camine descalza.']},
+{i:'',t:'Respirar mejor (EPOC)',ps:['No fume y evite el humo de leña dentro de la casa. Ventile la cocina.','Respire lento: aire por la nariz y suéltelo por la boca, como soplando una vela.','Use el inhalador como le enseñó el médico.','Si tiene más tos, más flema o más falta de aire de lo normal, avise al enfermero.','Descanse entre actividades y siéntese derecha para respirar mejor.']},
+{i:'',t:'Alimentación y peso',ps:['Llene la mitad del plato con verduras.','Prefiera agua en lugar de gaseosas y jugos con azúcar.','Cocine con poco aceite y poca sal.','Pésese una vez por semana, a la misma hora.','Coma despacio y en porciones pequeñas.']},
+{i:'',t:'Cómo medirme bien',ps:['Presión: siéntese, pies en el piso, brazo a la altura del corazón, sin hablar, tras 5 minutos de reposo.','Azúcar: lávese y séquese las manos y use una tira nueva.','Oxígeno: manos tibias, sin esmalte en las uñas y quieta durante un minuto.','Anote siempre la hora de la medida.']},
+{i:'',t:'Mis medicinas',ps:['No deje ni cambie sus pastillas sin hablar con su médico.','Guárdelas en un lugar fresco, seco y lejos de los niños.','Si olvidó una dosis, no tome doble. Pregunte al enfermero.','Use el pastillero y las alarmas de la aplicación.','Lleve todas sus pastillas a cada consulta para que el geriatra las revise.']},
+{i:'',t:'Evitar caídas',ps:['Ponga luz de noche y mantenga el piso seco y sin obstáculos.','Use calzado cerrado y que no resbale.','Levántese despacio de la cama: primero siéntese un momento.','Tenga el teléfono y el botón AYUDA a su alcance.']},
+{i:'',t:'Señales de alarma',ps:['Dolor u opresión en el pecho.','Falta de aire fuerte.','Debilidad de un lado del cuerpo, cara torcida o dificultad para hablar.','Desmayo, confusión o una caída con golpe.','En estos casos use el botón AYUDA o llame al 911.']},
+{i:'',t:'Ánimo y compañía',ps:['Hable con alguien de su confianza todos los días.','Salga a tomar el sol un rato si puede hacerlo con seguridad.','Haga actividades que le gusten: rezar, tejer, escuchar la radio.','Si se siente muy triste o sola, cuéntele a su familia o al enfermero.']},
+{i:'',t:'Memoria y confusión',ps:['Mantenga una rutina diaria y use calendarios y notas.','Converse, lea, juegue o haga actividades que estimulen la mente.','Si olvida cosas importantes, avise a su familia y al geriatra.','Si aparece confusión de un momento a otro, es una urgencia: pida ayuda.']},
+{i:'',t:'Dormir mejor',ps:['Acuéstese y levántese a la misma hora.','Evite el café y el té después de la tarde.','No tome pastillas para dormir sin indicación médica: pueden causar mareos y caídas.','Reciba luz del día y muévase un poco durante la mañana.']},
+{i:'',t:'Vista y oído',ps:['Revise su vista y su oído por lo menos una vez al año.','Use sus lentes o audífonos si los necesita: ayudan a evitar caídas y aislamiento.','Pida que le hablen de frente y despacio.']},
+{i:'',t:'Para el cuidador o familiar',ps:['Pregúntele cada día cómo se siente y revise la aplicación.','Ayúdele con las pastillas, pero deje que ella decida y participe.','Hable despacio, con frases cortas y mirándola de frente.','Revise los números de emergencia y que tenga el teléfono cargado.','Cuide también su propia salud y pida ayuda cuando la necesite.']}];
+const VW={call:vCall,info:vInfo,check:vCheck,citas:vCitas,ficha:p=>vFicha(p)+famGer(p),gcheck:vGCheck,hist:vHist};
+function tipCard(){const d=new Date().getDate(),e=EDU[d%EDU.length],t=e.ps[d%e.ps.length];return`<div class="tip"><b> Consejo del día</b><br>${e.i} ${esc(t)} <button class="say" data-a="say" data-v="${esc(t)}">Escuchar</button></div>`}
+function vInfo(){return back()+`<h2> Aprender y cuidarme</h2><p class="muted">Consejos sencillos. No reemplazan la indicación de su médico.</p>`+EDU.map(e=>`<details class="card"><summary>${e.i} ${e.t}</summary><ul>${e.ps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="say" data-a="say" data-v="${esc(e.t+'. '+e.ps.join(' '))}"> Escuchar todo</button></details>`).join('')}
+function vCheck(p){if(U.mode==='chk')return back()+(U.red?`<div class="card l2"><div class="dot"></div><h2>Gracias por avisar</h2><p>El enfermero ya fue avisado. Si empeora, use el botón AYUDA.</p></div>`:`<div class="card l0"><div class="dot"></div><h2>Gracias por contarnos</h2><p>Su familia y el enfermero pueden ver cómo se siente.</p></div>`);
+ return back()+`<h2> ¿Cómo me siento hoy?</h2><div class="mood">${[['','Bien'],['','Regular'],['','Mal']].map(m=>`<button class="btn ${U.mood===m[1]?'pri':''}" data-a="mood" data-v="${m[1]}"><span class="i">${m[0]}</span>${m[1]}</button>`).join('')}</div><div class="card"><b>¿Tiene alguno de estos síntomas?</b><br>${SYM.map(x=>`<button class="tg ${(U.sym||[]).includes(x)?'on':''}" data-a="tg" data-v="${x}">${x}</button>`).join('')}</div><button class="btn pri" data-a="chk" ${U.mood?'':'disabled style="opacity:.5"'}><span class="i"></span>Enviar</button>`}
+function vCitas(p){const cs=S.citas.filter(c=>c.pat==null||c.pat===0).sort((a,b)=>a.t-b.t);return back()+`<h2> Mis citas</h2><div class="card">${cs.map(c=>{const f=new Date(c.t).toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});return`<div class="row"><div><b>${c.tipo} ${esc(c.txt)}</b><br><span class="muted">${f}</span></div><button class="say" data-a="say" data-v="${esc(c.txt+', '+f)}">Escuchar</button></div>`}).join('')}</div><div class="card"><h3>Antes de su cita</h3><ul><li>Tenga a mano sus medidas, sus pastillas y una lista de preguntas.</li><li>Si es videollamada, busque un lugar con buena señal y luz.</li><li>Pida a un familiar que la acompañe, si puede.</li></ul></div>`}
+function vFicha(p){const f=S.ficha;return back()+`<h2> Ficha de salud</h2><div class="card"><b>${esc(p.name)}</b>, ${p.age} años<br>${esc(p.cond)}<br><span class="muted">Sangre: ${esc(f.sangre)} · Alergias: ${esc(f.alergias)}</span></div><div class="card"><h3> Medicinas</h3>${p.meds.map(m=>`<div>${esc(m.n)} · ${esc(m.h)}</div>`).join('')}</div><div class="card"><h3> Contactos</h3>${f.cont.map(c=>`<a class="btn sm" style="margin:.2rem;text-decoration:none" href="tel:${c[1].replace(/[^+\d]/g,'')}"> ${esc(c[0])}</a>`).join('')}</div>`}
+function vHist(p){return back()+`<h2> Mi historial</h2>`+Object.keys(NM).map(k=>{const rs=p.readings.filter(r=>r.type===k&&r.sent).slice(-14);if(!rs.length)return'';const l=lvl(k,rs[rs.length-1].v,p.g);return`<div class="card"><h3>${IC[k]} ${NM[k]} ${chip(l)}</h3>${spark(rs.map(r=>k==='pa'?r.v[0]:r.v),col(l))}${rs.slice(-5).reverse().map(r=>`<div class="row"><span><b>${val(r)} ${UN[k]}</b></span><span class="muted">${fmtT(r.t)}</span></div>`).join('')}</div>`}).join('')}
+function kpis(){const n=S.pats.length,u=S.pats.filter(p=>status(p)===2).length,t=S.tele.filter(x=>!x.done).length,m=S.pats.reduce((a,p)=>a+p.meds.length,0),d=S.pats.reduce((a,p)=>a+p.meds.filter(x=>x.done).length,0);return`<div class="kpis"><div class="kpi"><b>${n}</b><span>Pacientes</span></div><div class="kpi"><b style="color:var(--bad)">${u}</b><span>Urgentes</span></div><div class="kpi"><b>${t}</b><span>Teleconsultas</span></div><div class="kpi"><b>${S.pats.filter(x=>sind(x).length>=2).length}</b><span>≥2 síndromes</span></div></div>`}
+function chkCard(p){const c=S.checks.filter(x=>x.pat===p.id).slice(-1)[0];return c?`<div class="card"><h3> Último chequeo (${fmtT(c.t)})</h3>Ánimo: <b>${esc(c.mood||'-')}</b><br>${c.sym.length?'Síntomas: '+c.sym.map(esc).join(', '):'Sin síntomas reportados'}</div>`:''}
+
+function nu(r,pat){return S.msgs.filter(m=>m.pat===pat&&!m.r[r]).length}
+function markRead(r,pat){let c=0;S.msgs.forEach(m=>{if(m.pat===pat&&!m.r[r]){m.r[r]=true;c++}});if(c)save()}
+function chatBox(pat,who){markRead(who,pat);const ms=S.msgs.filter(m=>m.pat===pat).sort((a,b)=>a.t-b.t).slice(-12),Q={p:['Estoy bien','Necesito ayuda','Ya tomé mis pastillas','Me falta el aire'],f:['¿Ya tomó sus pastillas?','Mida su presión hoy','Estamos con usted'],m:['Continúe con su tratamiento','Control en 48 horas','La llamaré hoy']}[who];
+ return`<div class="chat">${ms.map(m=>`<div class="bub ${m.from===who?'me':''}"><b>${esc(m.name)} · ${fmtT(m.t)}</b><div>${esc(m.text)}</div><button class="say" data-a="say" data-v="${esc(m.text)}">Escuchar</button></div>`).join('')||'<p class="muted">Aún no hay mensajes.</p>'}</div><div>${Q.map(q=>`<button class="tg" data-a="send" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div><textarea id="cm" rows="2" placeholder="Escriba un mensaje..."></textarea><div style="margin-top:.4rem"><button class="btn sm pri" data-a="send" data-v="">Enviar</button> <button class="btn sm" data-a="dict" data-v="">Dictar por voz</button></div>`}
+function vMsgs(p){return back()+`<h2>Mensajes</h2><div class="card">${chatBox(0,'p')}</div>`}
+function callBan(r){const c=S.call;if(!c||!c.on||c.pat!==0)return'';return`<div class="card l1"><b>${c.j[r]?'Videollamada en curso':'Llamada entrante del Dr. Obregón'}</b><br><button class="btn pri sm" style="margin-top:.5rem" data-a="join" data-v="">${c.j[r]?'Volver a la llamada':r==='p'?'Contestar':'Unirse a la llamada'}</button></div>`}
+function callCtl(p){const c=S.call,on=c&&c.on&&c.pat===p.id;return`<div class="card"><h3>Videollamada</h3>${on?`<p>Hay una sala abierta.</p><button class="btn sm pri" data-a="join" data-v="">Entrar a la sala</button>`:`<button class="btn sm pri" data-a="callStart" data-v="${p.id}">Iniciar videollamada</button>`}</div>`}
+function mmss(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function vCall(){const c=S.call,r=S.role;if(!c||!c.on)return`<button class="back" data-a="go" data-v="home">Volver</button><div class="card"><h2>La videollamada terminó</h2></div>`;
+ const p=S.pats[c.pat],P=[['m','Dr. Obregón','Geriatra'],['p',p.name.split(' ')[0],'Paciente'],['f','Marta','Familiar']];
+ return`<h2>Teleconsulta con ${esc(p.name)}</h2><div class="card"><div class="tiles">${P.map(x=>`<div class="tile ${c.j[x[0]]?'on':''}"><div class="av">${x[1][0]}</div><b>${esc(x[1])}</b><span>${x[2]} · ${c.j[x[0]]?'conectado':'esperando'}</span></div>`).join('')}</div><p class="muted">Duración <b id="ct">${mmss(Date.now()-c.t)}</b>. Sala de demostración: no transmite audio ni video; sirve para coordinar la consulta y conversar por chat.</p><div class="g2"><button class="btn sm" data-a="mute" data-v="">${U.mute?'Activar micrófono':'Silenciar'}</button><button class="btn sm" data-a="cam" data-v="">${U.cam?'Activar cámara':'Apagar cámara'}</button></div></div>${r==='m'?`<div class="card"><h3>Indicaciones de la consulta</h3><textarea id="sum" rows="3" placeholder="Se enviarán al chat al finalizar"></textarea></div>`:''}<div class="card"><h3>Chat de la sala</h3>${chatBox(c.pat,r)}</div><button class="btn sos" data-a="callEnd" data-v="">${r==='m'?'Finalizar teleconsulta':'Salir de la llamada'}</button>`}
+
+const GQ=[['¿Está satisfecha con su vida?','no'],['¿Se aburre con frecuencia?','si'],['¿Se siente desamparada o sin ayuda?','si'],['¿Prefiere quedarse en casa en vez de salir?','si'],['¿Se siente inútil?','si'],['¿Se cayó o casi se cae esta semana?','si'],['¿Ha comido menos que de costumbre?','si'],['¿Olvida cosas que antes recordaba?','si'],['¿Le costó bañarse, vestirse o caminar en casa?','si']];
+function lastG(p){return(S.gchecks||[]).filter(x=>x.pat===p.id).slice(-1)[0]}
+function sind(p){const v=p.v,g=lastG(p),gd=g?g.pos.slice(0,5).filter(Boolean).length:null,o=[],n=p.meds.length,bm=p.meds.filter(m=>m.b).map(m=>m.n);
+ if(v.katz<6||v.lawton<8)o.push({t:'Dependencia funcional',d:`Katz ${v.katz}/6 · Lawton ${v.lawton}/8`,f:'Necesita apoyo en algunas actividades. Ayúdele sin quitarle su independencia.',pl:'Terapia ocupacional, adaptaciones del hogar y cuidador capacitado.'});
+ if(v.mini<3)o.push({t:'Posible deterioro cognitivo',d:`Mini-Cog ${v.mini}/5`,f:'Puede olvidar cosas. Mantenga rutinas y avise si hay confusión repentina.',pl:'Valoración cognitiva completa (MoCA o MMSE), descartar causas reversibles (tiroides, vitamina B12, fármacos) y orientar al cuidador.'});
+ if(gd!==null&&gd>=2)o.push({t:'Posible depresión',d:`GDS-5: ${gd}/5`,f:'Puede sentirse triste o sola. Acompáñela, converse con ella y avise al geriatra.',pl:'Completar escala de depresión geriátrica, valorar riesgo y opciones de tratamiento o derivación.'});
+ if(v.mna<12)o.push({t:v.mna<8?'Desnutrición':'Riesgo nutricional',d:`MNA-SF ${v.mna}/14`,f:'Vigile que coma bien y a sus horas, y que tenga buena dentadura.',pl:'Valoración nutricional, revisar apetito, dentadura y causas de pérdida de peso.'});
+ if(v.tug>=12||v.fall>=1||(g&&g.pos[5]))o.push({t:'Riesgo de caídas',d:`TUG ${v.tug} s · caídas en el último año: ${v.fall}`,f:'Quite obstáculos, ponga buena luz y asegure calzado cerrado.',pl:'Revisar fármacos, visión, calzado y entorno; programa de ejercicios de fuerza y equilibrio.'});
+ if(v.cfs>=4)o.push({t:v.cfs>=5?'Fragilidad':'Vulnerabilidad (pre-fragilidad)',d:`Escala clínica de fragilidad ${v.cfs}/9`,f:'Su salud es más delicada. Ayúdele a mantenerse activa y a comer bien.',pl:'Ejercicio de fuerza y equilibrio, nutrición adecuada y planificación anticipada de cuidados.'});
+ if(n>=5||bm.length)o.push({t:n>=5?'Polifarmacia':'Medicación a revisar',d:`${n} medicamentos`+(bm.length?' · a revisar: '+bm.join(', '):''),f:'Lleve todas las pastillas a la consulta para que el geriatra las revise.',pl:'Revisión de la medicación (criterios de Beers) y deprescripción cuando proceda.'});
+ return o}
+function famGer(p){const x=sind(p);return`<div class="card"><h3>Valoración geriátrica</h3>${x.length?x.map(y=>`<div class="row" style="display:block"><b>${y.t}</b><br>${y.f}</div>`).join(''):'<p>No hay alertas geriátricas por ahora.</p>'}${p.plan?`<p class="muted"><b>Plan del geriatra:</b> ${esc(p.plan)}</p>`:''}</div>`}
+function vgiCard(p){const v=p.v,x=sind(p),F=[['katz','Katz, actividades básicas (0-6)',0,6],['lawton','Lawton, actividades instrumentales (0-8)',0,8],['mini','Mini-Cog, cognición (0-5)',0,5],['mna','MNA-SF, nutrición (0-14)',0,14],['tug','TUG, segundos',0,60],['cfs','Fragilidad CFS (1-9)',1,9],['fall','Caídas en el último año',0,20]],g=lastG(p);
+ return`<div class="card"><h3>Valoración geriátrica integral</h3><div class="g2">${F.map(f=>`<label class="muted">${f[1]}<input type="number" min="${f[2]}" max="${f[3]}" data-a="vgi" data-k="${f[0]}" data-v="${p.id}" value="${v[f[0]]}"></label>`).join('')}</div><p class="muted">${g?'Chequeo semanal del paciente: '+g.pos.slice(0,5).filter(Boolean).length+'/5 en GDS-5. ':''}Referencias de cribado: TUG de 12 s o más (riesgo de caídas), Mini-Cog menor de 3, MNA-SF menor de 12, CFS de 5 o más (fragilidad), GDS-5 de 2 o más. Confirmar siempre con valoración clínica.</p></div><div class="card"><h3>Síndromes geriátricos (${x.length})</h3>${x.length?x.map(y=>`<div class="row" style="display:block"><b>${y.t}</b> <span class="muted">${y.d}</span><br>${y.pl}</div>`).join(''):'<p>Sin síndromes detectados por el cribado.</p>'}</div><div class="card"><h3>Plan de cuidados</h3><textarea id="plan" rows="3" placeholder="Objetivos y plan acordado con el paciente y la familia">${esc(p.plan||'')}</textarea><button class="btn sm pri" style="margin-top:.5rem" data-a="plan" data-v="${p.id}">Guardar plan</button></div>`}
+function vGCheck(p){if(U.mode==='gdone')return back()+`<div class="card l0"><h2>Gracias por contarnos</h2><p>El geriatra revisará sus respuestas.</p></div>`;U.ga=U.ga||[];const ok=U.ga.filter(Boolean).length===GQ.length;
+ return back()+`<h2>Chequeo semanal</h2><p class="muted">Conteste Sí o No. Ayuda al geriatra a cuidarla mejor.</p>${GQ.map((q,i)=>`<div class="card"><b>${q[0]}</b><div class="g2" style="margin-top:.5rem">${['si','no'].map(a=>`<button class="btn sm ${U.ga[i]===a?'pri':''}" style="justify-content:center" data-a="ga" data-i="${i}" data-v="${a}">${a==='si'?'Sí':'No'}</button>`).join('')}</div></div>`).join('')}<button class="btn pri" data-a="gsave" ${ok?'':'disabled style="opacity:.5"'}>Enviar respuestas</button>`}
+
+let AUTH=(()=>{try{return sessionStorage.getItem('sc_auth')==='1'}catch(e){return false}})();
+function loginView(){$('#app').innerHTML=`<div class="card" style="max-width:420px;margin:1.5rem auto"><h2>Iniciar sesión</h2><p class="muted">Sistema de telegeriatría rural. Ingrese con su usuario y contraseña.</p><label class="muted">Usuario<input id="lu" type="text" autocomplete="username" autocapitalize="off" autocorrect="off"></label><label class="muted" style="display:block;margin-top:.6rem">Contraseña<input id="lp" type="password" autocomplete="current-password"></label>${U.err?'<p style="color:var(--bad);font-weight:700" role="alert">Usuario o contraseña incorrectos.</p>':''}<button class="btn pri" style="margin-top:.8rem" data-a="login" data-v="">Ingresar</button></div><p class="foot">Prototipo de demostración. Proyecto académico de Geriatría y Telemedicina, Universidad Latina de Panamá.</p>`}
+addEventListener('keydown',e=>{if(e.key==='Enter'&&!AUTH&&e.target&&(e.target.id==='lu'||e.target.id==='lp')){A.login();save();render()}});
+function render(){document.querySelector('.tabs').style.display=AUTH?'':'none';$('#bo').style.display=AUTH?'':'none';if(!AUTH){loginView();return}const cnt={p:nu('p',0)+(S.call&&S.call.on&&!S.call.j.p?1:0),f:nu('f',0)+(S.call&&S.call.on&&!S.call.j.f?1:0),m:S.pats.reduce((a,x)=>a+nu('m',x.id),0)+S.sos.filter(x=>!x.done).length};document.documentElement.dataset.theme=S.theme||'';if(S.hc)document.documentElement.dataset.hc='1';else delete document.documentElement.dataset.hc;document.documentElement.style.fontSize=(18*S.fs)+'px';
+ document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===S.role);const n=cnt[b.dataset.v];b.innerHTML={p:'Paciente',f:'Familia',m:'Geriatra'}[b.dataset.v]+(n?` <span class="bdg">${n}</span>`:'')});$('#bv').textContent=S.voice?'Voz: activada':'Voz: apagada';$('#bn').textContent=S.online?'Conexión: con señal':'Conexión: sin señal';
+ $('#app').innerHTML=(S.online?'':'<div class="banner"> Modo sin señal: las mediciones se guardan en el teléfono y se envían al volver la conexión (store-and-forward).</div>')+(S.role==='p'?vPatient():S.role==='f'?vFamily():vDoctor())+'<p class="foot">Prototipo de demostración con datos ficticios guardados en este navegador. La información es orientativa y no reemplaza la atención médica. Proyecto académico de Geriatría y Telemedicina, Universidad Latina de Panamá.</p>'}
+/* ---------- acciones ---------- */
+const A={
+ newP(){U={v:'home',mt:null,vals:{},sel:null,mode:'newp',f:{}};scrollTo(0,0)},
+ newPx(){U={v:'home',mt:null,vals:{},sel:null,mode:null}},
+ saveP(){const g=id=>{const e=$('#'+id);return e?e.value.trim():''};
+  const f={n:g('np_n'),a:g('np_a'),c:g('np_c'),t:g('np_t'),m:g('np_m')};U.f=f;
+  const age=parseInt(f.a,10);
+  if(!f.n){toast('Escriba el nombre del paciente');return}
+  if(!(age>=1&&age<=120)){toast('Escriba una edad válida (1 a 120)');return}
+  if(S.pats.some(p=>p.name.toLowerCase()===f.n.toLowerCase())&&!confirm('Ya existe un paciente con ese nombre. ¿Agregarlo de todos modos?'))return;
+  const id=S.pats.length,meds=f.m.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.lastIndexOf(',');return i>0?{n:x.slice(0,i).trim(),h:x.slice(i+1).trim()||'—',done:false}:{n:x,h:'—',done:false}});
+  S.pats.push({id,name:f.n,age,cond:f.c||'Sin condiciones registradas',phone:f.t||'',meds,readings:[],g:{sys:140,dia:90,gmin:70,gmax:180,spo2:92},v:{katz:6,lawton:8,mini:5,mna:14,tug:10,cfs:3,fall:0},plan:''});
+  U={v:'home',mt:null,vals:{},sel:null,mode:null};toast('Paciente agregado: '+f.n)},
+ role(v){S.role=v;U={v:'home',mt:null,vals:{},sel:null,mode:null}},fs(v){S.fs=Math.min(1.5,Math.max(.85,S.fs+.15*v))},voice(){S.voice=!S.voice;if(S.voice)say('Voz activada. La aplicación le leerá cada pantalla.');else{try{speechSynthesis.cancel()}catch(e){}}},theme(){S.theme=S.theme===''?'dark':S.theme==='dark'?'light':''},hc(){S.hc=!S.hc},
+ net(){S.online=!S.online;if(S.online){S.pats.forEach(p=>p.readings.forEach(r=>{if(!r.sent){r.sent=true;addAlert(p,r)}}));S.tele.forEach(t=>t.q=false)}},
+ say(v){say(v)},go(v){U={v,mt:null,vals:{},sel:null,mode:null};scrollTo(0,0)},mt(v){U.mt=v||null;U.vals={}},
+ step(e){const f=Object.values(FLD).flat().find(x=>x.k===e.dataset.k);U.vals[f.k]=Math.round(Math.min(f.max,Math.max(f.min,U.vals[f.k]+ +e.dataset.d))*10)/10},
+ saveR(){const p=P0(),t=U.mt,v=t==='pa'?[U.vals.s,U.vals.d]:U.vals[FLD[t][0].k],r={t:Date.now(),type:t,v,sent:S.online};p.readings.push(r);const l=lvl(t,v,p.g);if(S.online)addAlert(p,r);
+  const msg=EX[t][l]+(S.online?'':' Sin señal: se enviará cuando haya conexión.');U.v='result';U.res={l,msg,t,v:val(r)};auto(msg)},
+ med(v){const m=P0().meds[v];m.done=!m.done},mode(v){U.mode=v},
+ sendTele(){const n=$('#note');S.tele.push({id:Date.now(),pat:0,mode:U.mode,note:n?n.value.trim():'',t:Date.now(),done:false,q:!S.online});U.mode='sent'},
+ sos(){S.sos.push({pat:0,t:Date.now(),done:false});S.alerts.unshift({pat:0,t:Date.now(),text:'Pidió ayuda con el botón AYUDA'});U.mode='sos'},
+ famTele(){S.tele.push({id:Date.now(),pat:0,mode:'Teleconsulta pedida por la familia',note:'',t:Date.now(),done:false});toast('Solicitud enviada al equipo médico.')},
+ fmsg(v,e){const f=$('#fm');const t=v||(f?f.value.trim():'');if(!t)return;S.msgs.push({pat:0,from:'Su familia',text:t,t:Date.now(),read:false});if(f)f.value='';alert('Mensaje enviado. Ella podrá escucharlo en voz alta.')},
+ sel(v){U.sel=v===''?null:+v;if(U.sel===null){try{speechSynthesis.cancel()}catch(e){}}else say(patSpeech(S.pats[U.sel]))},
+ goal(e){S.pats[+e.dataset.v].g[e.dataset.k]=+e.value},
+ ind(v){const t=$('#ind').value.trim();if(!t)return;S.msgs.push({pat:+v,from:'Doctor/a',text:t,t:Date.now(),read:false});$('#ind').value='';alert('Indicación enviada.')},
+ tg(v){U.sym=U.sym||[];const i=U.sym.indexOf(v);i<0?U.sym.push(v):U.sym.splice(i,1)},mood(v){U.mood=v},
+ chk(){const sym=U.sym||[],red=sym.filter(x=>RF.includes(x));S.checks.push({pat:0,t:Date.now(),mood:U.mood||'',sym});if(red.length&&S.online)S.alerts.unshift({pat:0,t:Date.now(),text:'Reportó: '+red.join(', ').toLowerCase()});U.mode='chk';U.red=red.length>0},
+ send(v){const t=v&&v.length?v:($('#cm')?$('#cm').value.trim():'');if(!t)return;const r=S.role,pat=r==='m'?(U.v==='call'&&S.call?S.call.pat:(U.sel===null?0:U.sel)):0;S.msgs.push({pat,from:r,name:r==='p'?P0().name.split(' ')[0]:r==='f'?'Marta (hija)':'Dr. Jaime Obregón',text:t,t:Date.now(),r:{p:r==='p',f:r==='f',m:r==='m'}})},
+ dict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast('Este navegador no permite dictar. Pruebe con Chrome o Edge.');return}try{const c=new R();c.lang='es-419';c.onresult=e=>{const x=$('#cm');if(x)x.value=(x.value+' '+e.results[0][0].transcript).trim()};c.onerror=()=>toast('No se pudo usar el micrófono.');c.start();toast('Escuchando: hable ahora')}catch(e){}},
+ addCita(v){const d=$('#cd').value,t=$('#ct2').value.trim();if(!d||!t){toast('Escriba fecha y motivo');return}S.citas.push({pat:+v,t:new Date(d+'T09:00').getTime(),txt:t,tipo:''});S.msgs.push({pat:+v,from:'m',name:'Dr. Jaime Obregón',text:'Se agendó una cita: '+t+' ('+d+').',t:Date.now(),r:{p:false,f:false,m:true}});toast('Cita agendada y avisada al paciente.')},
+ callStart(v){S.call={pat:+v,t:Date.now(),on:true,j:{m:true,p:false,f:false}};U.v='call'},
+ join(){if(S.call&&S.call.on){S.call.j[S.role]=true;U.v='call'}},mute(){U.mute=!U.mute},cam(){U.cam=!U.cam},
+ callEnd(){const c=S.call;if(!c)return;if(S.role==='m'){const t=$('#sum')?$('#sum').value.trim():'';c.on=false;c.j={m:false,p:false,f:false};S.tele.forEach(x=>{if(x.pat===c.pat)x.done=true});S.msgs.push({pat:c.pat,from:'m',name:'Dr. Jaime Obregón',text:'Teleconsulta finalizada.'+(t?' Indicaciones: '+t:''),t:Date.now(),r:{p:false,f:false,m:true}})}else{c.j[S.role]=false;U.sel=null}U.v='home'},
+ ga(v,e){U.ga=U.ga||[];U.ga[+e.dataset.i]=v},
+ gsave(){const pos=GQ.map((q,i)=>U.ga[i]===q[1]),gd=pos.slice(0,5).filter(Boolean).length;S.gchecks.push({pat:0,t:Date.now(),pos});const f=[];if(gd>=2)f.push('ánimo (GDS-5 '+gd+'/5)');if(pos[5])f.push('caída reciente');if(pos[7])f.push('olvidos');if(pos[8])f.push('dificultad en actividades diarias');if(f.length&&S.online)S.alerts.unshift({pat:0,t:Date.now(),text:'Chequeo semanal: '+f.join(', ')});U.mode='gdone'},
+ vgi(e){S.pats[+e.dataset.v].v[e.dataset.k]=+e.value},
+ plan(v){S.pats[+v].plan=$('#plan').value.trim();S.msgs.push({pat:+v,from:'m',name:'Dr. Jaime Obregón',text:'Actualicé su plan de cuidados. Puede verlo en su ficha de salud.',t:Date.now(),r:{p:false,f:false,m:true}});toast('Plan de cuidados guardado.')},
+ login(){const u=($('#lu')||{}).value||'',w=($('#lp')||{}).value||'';if(u.trim()==='Ger0328'&&w==='ted2345'){AUTH=true;U={v:'home',mt:null,vals:{},sel:null,mode:null};try{sessionStorage.setItem('sc_auth','1')}catch(e){}}else{U.err=true}},
+ logout(){AUTH=false;try{sessionStorage.removeItem('sc_auth')}catch(e){}U={v:'home',mt:null,vals:{},sel:null,mode:null};try{speechSynthesis.cancel()}catch(e){}},
+ teleOk(v){const t=S.tele.find(x=>x.id==v);if(t)t.done=true},sosOk(v){S.sos.forEach(s=>{if(s.pat==+v)s.done=true});S.msgs.push({pat:+v,from:'m',name:'Dr. Jaime Obregón',text:'Recibimos su alerta. Ya estamos atendiendo su caso.',t:Date.now(),r:{p:false,f:false,m:true}})}};
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-a]');if(!e||e.tagName==='INPUT')return;const a=e.dataset.a;if(!A[a])return;if(a==='say'){say(e.dataset.v);return}
+ if(a==='step'||a==='goal')A[a](e);else if(a==='fmsg')A[a](e.dataset.v);else A[a](e.dataset.v,e);save();render();if(S.voice&&['go','role','saveR','sendTele','sos','chk','join','callStart','callEnd'].includes(a))setTimeout(readScr,200)});
+document.addEventListener('change',ev=>{const e=ev.target;if(e.dataset&&(e.dataset.a==='goal'||e.dataset.a==='vgi')){A[e.dataset.a](e);save();render()}});
+/* pantalla de resultado */
+const _vp=vPatient;vPatient=function(){if(U.v==='result'){const r=U.res;return`<div class="card l${r.l}"><div class="st"><div class="dot">${EM[r.l]}</div><div><b style="font-size:1.2rem">${NM[r.t]}: ${r.v} ${UN[r.t]}</b><br>${r.msg}</div></div><button class="say" data-a="say" data-v="${esc(r.msg)}"> Escuchar</button></div><button class="btn pri" data-a="go" data-v="home">Volver al inicio</button>`}return _vp()};
+render();document.querySelectorAll('.chat').forEach(c=>c.scrollTop=c.scrollHeight);
+setInterval(()=>{const e=$('#ct');if(e&&S.call&&S.call.on)e.textContent=mmss(Date.now()-S.call.t)},1000);
+const DK=['pats','msgs','tele','alerts','sos','citas','checks','ficha','call'],OWN={p:'p',f:'f',m:'m'};
+addEventListener('storage',ev=>{if(ev.key!==KEY||!ev.newValue)return;try{const n=JSON.parse(ev.newValue),oc=S.call&&S.call.on;
+ const nm=n.msgs.filter(m=>!S.msgs.some(o=>o.t===m.t&&o.text===m.text&&o.from===m.from)&&m.from!==OWN[S.role]&&(S.role==='m'||m.pat===0));
+ if(nm.length){const m=nm[nm.length-1];toast('Nuevo mensaje de '+m.name);if(S.voice&&S.role==='p')say('Mensaje de '+m.name+'. '+m.text)}
+ if(n.call&&n.call.on&&!oc&&S.role!=='m'){toast('Llamada entrante del doctor');if(S.voice)say('El doctor la está llamando.')}
+ if(n.sos.length>S.sos.length&&S.role!=='p'){toast('Alerta: el paciente pidió ayuda');if(S.voice)say('Alerta. El paciente pidió ayuda.')}
+ DK.forEach(k=>S[k]=n[k]);render();document.querySelectorAll('.chat').forEach(c=>c.scrollTop=c.scrollHeight)}catch(e){}});
+</script></body></html>
